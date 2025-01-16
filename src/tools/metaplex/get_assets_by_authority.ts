@@ -10,6 +10,5 @@ export async function get_assets_by_authority(
   params: GetAssetsByAuthorityRpcInput,
 ) {
   const umi = createUmi(agent.connection.rpcEndpoint).use(dasApi());
-  const assets = await umi.rpc.getAssetsByAuthority(params);
-  return assets.items;
+  return await umi.rpc.getAssetsByAuthority(params);
 }
